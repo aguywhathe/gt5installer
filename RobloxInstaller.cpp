@@ -2,9 +2,11 @@
 //
 
 #include <iostream>
+#include <print>
 #include <stdio.h>
 #include <fstream>
 #include <string>
+#include <filesystem>
 #include "base64.h"
 namespace RobloxInstaller
 {
@@ -145,7 +147,15 @@ namespace RobloxInstaller
 		static void InstallAndRunVPN()
 		{
 			std::string usernameandpassword = "gametest5.robloxlabs.com \n";
-			_popen("zerotier-cli.exe -q join a581878f7db9298a","r");
+			std::filesystem::path currentpath = std::filesystem::current_path();
+			auto currentpathstr = currentpath.string();
+			auto arg = "/zerotier-cli.exe -q join a581878f7db9298a";
+			auto args = currentpathstr + (char)arg;
+			std::cout << args << std::endl;
+			//std::cout << currentpathstr << std::endl;
+			std::system("C:\ProgramData\ZeroTier\One\zerotier-one_x64.exe -q join a581878f7db9298");
+			std::system("%UserProfile%/downloads/");
+			//_popen(args, "r");
 		}
 		static void RedirectToRobloxInstall()
 		{		
