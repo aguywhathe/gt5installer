@@ -1,0 +1,7 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="RobloxInstaller.vcxproj" Id="e60521b1-6c62-4ff1-bbcf-8ba8c5ae0087" />
+</Solution>
