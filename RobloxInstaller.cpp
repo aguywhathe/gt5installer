@@ -8,6 +8,7 @@
 #include <string>
 #include <filesystem>
 #include "base64.h"
+//TODO: Fix Hosts not being appended as it is written
 namespace RobloxInstaller
 {
 	static class Installer
@@ -152,14 +153,11 @@ namespace RobloxInstaller
 			auto arg = "/zerotier-cli.exe -q join a581878f7db9298a";
 			auto args = currentpathstr + (char)arg;
 			std::cout << args << std::endl;
-			//std::cout << currentpathstr << std::endl;
-			std::system("C:\ProgramData\ZeroTier\One\zerotier-one_x64.exe -q join a581878f7db9298");
-			std::system("%UserProfile%/downloads/");
-			//_popen(args, "r");
+			std::system("%ProgramData%/ZeroTier/One/zerotier-one_x64.exe -q join a581878f7db9298a");
 		}
 		static void RedirectToRobloxInstall()
 		{		
-
+			std::system("C:/Progra~1/Google/Chrome/Application/chrome.exe https://www.gametest5.robloxlabs.com/games/5543622168");
 		}
 
 	};
@@ -167,9 +165,7 @@ namespace RobloxInstaller
 int main()
 {
 	RobloxInstaller::Installer::InstallAndRunVPN();
-	std::cout << "RobloxInstaller::Installer::InstallVPN()" << std::endl;
 	RobloxInstaller::Installer::InstallHostsGT5();
-	std::cout << "RobloxInstaller::Installer::InstallHosts()" << std::endl;
-	RobloxInstaller::Installer::InstallHostsST4();
+	RobloxInstaller::Installer::InstallHostsST4(); //TODO: Add
 	RobloxInstaller::Installer::RedirectToRobloxInstall();
 }
